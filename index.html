@@ -1150,10 +1150,28 @@ function lyricLine(){
   if(el.scrollWidth>el.clientWidth)el.style.fontSize=Math.max(.65,el.clientWidth/el.scrollWidth*.97)+'rem';
 }
 setInterval(lyricLine,200);
+// tab icon follows the Discord avatar, cut to a circle
+let iconSrc='';
+function favicon(src){
+  if(!src||src===iconSrc)return;iconSrc=src;
+  const im=new Image();im.crossOrigin='anonymous';
+  im.onload=()=>{if(src!==iconSrc)return;try{
+    const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
+    x.beginPath();x.arc(32,32,32,0,7);x.clip();x.drawImage(im,0,0,64,64);
+    const href=c.toDataURL('image/png');
+    document.querySelectorAll('link[rel~="icon"]').forEach(l=>l.remove());
+    const l=document.createElement('link');l.rel='icon';l.type='image/png';l.href=href;document.head.appendChild(l);
+    localStorage.setItem('favicon',href);
+  }catch(e){}};
+  im.onerror=()=>{if(src===iconSrc)iconSrc=''};
+  im.src=src;
+}
+try{const h=localStorage.getItem('favicon');if(h){document.querySelectorAll('link[rel~="icon"]').forEach(l=>l.remove());const l=document.createElement('link');l.rel='icon';l.href=h;document.head.appendChild(l)}}catch(e){}
 function show(d){
   const u=d.discord_user,custom=d.activities.find(a=>a.type===4),deco=u.avatar_decoration_data;
   $('dcName').textContent=u.global_name||u.username;$('dcUser').textContent=u.username;
   img($('dcAv'),u.avatar&&`https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith('a_')?'gif':'png'}?size=256`);
+  favicon(u.avatar&&`https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64`);
   img($('dcDeco'),deco&&`https://cdn.discordapp.com/avatar-decoration-presets/${deco.asset}.png`);
   $('dcDot').style.background={online:'#23a55a',idle:'#f0b232',dnd:'#f23f43'}[d.discord_status]||'#80848e';
   let note=custom?[custom.emoji&&!custom.emoji.id?custom.emoji.name:'',custom.state||''].join(' ').trim():'';
