@@ -679,6 +679,13 @@ a,button{-webkit-tap-highlight-color:transparent}
 .cm i{font-style:normal;color:var(--text-3);transition:transform .3s,color .3s}.cm:hover i{color:#fff;transform:translate(2px,-2px)}
 @media (max-width:860px){#contact .cgrid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:500px){#contact .ct-form{grid-template-columns:minmax(0,1fr)}#contact .cc{padding:22px}}
+
+/* project cards as wide as the sections around them */
+@media (min-width:961px){#projects.projects.pcards{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:none}
+#projects .pcard>img{height:auto;aspect-ratio:12/11}}
+/* crisp text on desktop */
+@media (hover:hover) and (pointer:fine){
+#projects .pcard,.chip.glass,#texturepacks .plan.tp{-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -997,7 +1004,7 @@ document.documentElement.addEventListener('pointerleave',()=>cur.classList.remov
 
 /* 3D tilt */
 document.querySelectorAll('.card,.chip,.plan').forEach(el=>{let f=0;
-el.addEventListener('pointermove',e=>{if(el.classList.contains('reveal')&&!el.classList.contains('in'))return;cancelAnimationFrame(f);f=requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.style.transitionDelay='0s';el.style.transform=`perspective(900px) rotateX(${-py*5}deg) rotateY(${px*5}deg) translateY(-5px)`})});
+el.addEventListener('pointermove',e=>{if(el.classList.contains('reveal')&&!el.classList.contains('in'))return;cancelAnimationFrame(f);f=requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.style.transitionDelay='0s';el.style.transform='translateY(-5px)'})});
 el.addEventListener('pointerleave',()=>{cancelAnimationFrame(f);el.style.transform=''})});
 })();
 </script>
@@ -1178,12 +1185,20 @@ function tick(){
   $('mpNow').textContent=time(done);$('mpEnd').textContent=time(len);$('mpFill').style.transform=`scaleX(${len?done/len:0})`;
 }
 async function load(){
-  if(document.hidden)return;
   try{const r=await(await fetch('https://api.lanyard.rest/v1/users/'+DISCORD_ID)).json();if(r.success)show(r.data)}catch(e){}
 }
 // Spotify's player does the playing; the card's buttons control it
 const trackId=()=>(url.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?track\/([A-Za-z0-9]+)/)||[])[1];
-let player=null,loading=false;
+let player=null,loading=false,spotify=null;
+function spotifyApi(){
+  return spotify||(spotify=new Promise((ok,fail)=>{
+    window.onSpotifyIframeApiReady=ok;
+    const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';
+    sc.onerror=()=>{spotify=null;sc.remove();fail()};
+    document.body.appendChild(sc);
+  }));
+}
+addEventListener('load',()=>setTimeout(()=>spotifyApi().catch(()=>{}),1500));
 function setPlay(on){$('mpPlay').innerHTML=on?'&#10074;&#10074;':'&#9654;&#65038;';$('mpPlay').setAttribute('aria-label',on?'Pause':'Play')}
 let loaded='';
 function play(){
@@ -1191,14 +1206,12 @@ function play(){
   $('mpEmbed').hidden=false;
   if(player){mine=null;loaded=id;player.loadUri('spotify:track:'+id);player.play();return}
   loading=true;
-  window.onSpotifyIframeApiReady=api=>api.createController($('mpSlot'),{uri:'spotify:track:'+id,width:'100%',height:80},c=>{
+  spotifyApi().then(api=>api.createController($('mpSlot'),{uri:'spotify:track:'+id,width:'100%',height:80},c=>{
     player=c;loading=false;loaded=id;
     c.addListener('playback_update',e=>{if($('mpEmbed').hidden)return;setPlay(!e.data.isPaused);mine={id:loaded,pos:e.data.position,duration:e.data.duration,paused:e.data.isPaused,seen:Date.now()};tick()});
-    c.addListener('ready',()=>c.play());
-  });
-  const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';
-  sc.onerror=()=>{loading=false;$('mpEmbed').hidden=true;sc.remove()};
-  document.body.appendChild(sc);
+    // if another song was picked while loading, play that one
+    c.addListener('ready',()=>{if(trackId()&&trackId()!==loaded){loaded=trackId();c.loadUri('spotify:track:'+loaded)}c.play()});
+  })).catch(()=>{loading=false;$('mpEmbed').hidden=true});
 }
 $('mpPlay').onclick=()=>{if(player&&loaded===trackId()){$('mpEmbed').hidden=false;player.togglePlay()}else play()};
 $('mpClose').onclick=()=>{if(player)player.pause();$('mpEmbed').hidden=true;mine=null;setPlay(false)};
@@ -1212,10 +1225,13 @@ function go(i){
 $('mpPrev').onclick=()=>go(+slots[0].dataset.i);
 $('mpNext').onclick=()=>go(+slots[1].dataset.i);
 arrows();
-if(FEATURED_SONG&&!last)track('Featured song','Press play to listen','',FEATURED_SONG,'My pick');
+// show the saved song and history at once, without waiting for Discord
+const saved=last||songs[0];
+if(saved)track(saved.artist,saved.title,saved.art,saved.url,'Last listened');
+if(FEATURED_SONG&&!saved)track('Featured song','Press play to listen','',FEATURED_SONG,'My pick');
 $('mpLike').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.innerHTML=on?'&#9829;':'&#9825;'};
 $('mpShare').onclick=()=>{if(url&&navigator.clipboard)navigator.clipboard.writeText(url).catch(()=>{})};
-if(/^\d+$/.test(DISCORD_ID)){load();setInterval(load,10000)}
+if(/^\d+$/.test(DISCORD_ID)){load();setInterval(load,10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})}
 setInterval(tick,500);
 })();
 </script>
