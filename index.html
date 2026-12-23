@@ -1584,5 +1584,12 @@ new IntersectionObserver(e=>{const was=on;on=e[0].isIntersecting;if(on&&!was)loo
  .glow{opacity:.35}
 }
 </style>
+<style id="desktop-glow-dim">
+/* dim plugin glows on tablets and computers only */
+@media (min-width:761px){
+ #acc a:nth-child(n)::before{opacity:.25}
+ #acc a.on:nth-child(n)::before{opacity:.28}
+}
+</style>
 </body>
 </html>
