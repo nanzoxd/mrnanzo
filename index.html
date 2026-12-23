@@ -1561,5 +1561,28 @@ new IntersectionObserver(e=>{const was=on;on=e[0].isIntersecting;if(on&&!was)loo
 @keyframes eq{from{transform:scaleY(.3)}}
 @media (prefers-reduced-motion:reduce){.rn i{animation:none}}
 </style>
+<style id="plugin-spot">
+/* black glass like the texture pack cards, one glow spot per card */
+#acc a{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.012) 38%,rgba(255,255,255,.025)),rgba(7,7,7,.8)}
+#acc a::before{inset:0;filter:blur(18px);opacity:.5;background:radial-gradient(circle 130px at var(--gp),var(--c),transparent 100%)}
+#acc a.on::before{opacity:.55;transform:none;background:radial-gradient(circle 220px at var(--gp),var(--c),transparent 100%)}
+.acc .in,.acc b{text-shadow:0 1px 10px rgba(0,0,0,.9)}
+#acc a:nth-child(1){--gp:50% 75%}
+#acc a:nth-child(2){--gp:35% 30%}
+#acc a:nth-child(3){--gp:65% 55%}
+#acc a:nth-child(4){--gp:40% 85%}
+#acc a:nth-child(5){--gp:55% 40%}
+#acc a:nth-child(6){--gp:30% 65%}
+#acc a:nth-child(7){--gp:60% 22%}
+</style>
+<style id="desktop-dark">
+/* deeper black on tablets and computers; phones unchanged */
+@media (min-width:761px){
+ body::before{background:radial-gradient(70vw 55vw at 15% 0%,#121212 0,transparent 70%),radial-gradient(60vw 45vw at 100% 70%,#0e0e0e 0,transparent 70%),#050505}
+ body::after{opacity:.035}
+ .ambient,.mouse-light{opacity:.25}
+ .glow{opacity:.35}
+}
+</style>
 </body>
 </html>
