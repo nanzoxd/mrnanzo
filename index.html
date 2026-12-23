@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#050505">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mrnanzo — Creative Developer & UI/UX Designer</title>
 <meta name="description" content="Portfolio of mrnanzo: creative developer, UI/UX designer and Minecraft designer.">
@@ -696,6 +697,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
+<a class="skip" href="#homePage">Skip to content</a>
 
 <!-- ============ NAVIGATION ============ -->
 <a class="logo" href="#home" aria-label="mrnanzo, home">m/</a> <!-- EDIT: your initials -->
@@ -734,6 +736,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   </div>
   <div class="mp glass glass-2 reveal" style="--i:1">
     <div class="mp-bg" id="mpBg" aria-hidden="true"></div>
+    <div class="rn" id="mpRN" role="status" hidden><span aria-hidden="true"><i></i><i></i><i></i></span>Listening RN</div>
     <small id="mpLabel">Spotify</small>
     <div class="mp-stage" id="mpStage">
       <div class="mp-now"><div class="mp-art"><img id="mpArt" alt="Album cover" hidden></div><h4 id="mpArtist">Spotify</h4><p id="mpSong">Not listening right now</p></div>
@@ -810,7 +813,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   <div class="wrap">
     <div class="sec-head reveal"><p class="lead">Have a project, a collaboration or an idea? Let’s talk.</p><h2>Contact us</h2></div>
     <div class="cgrid">
-      <div class="cc reveal"><h3>Send a message</h3><p class="csub">Tell me what you have in mind and I’ll get back to you.</p><form class="ct-form" id="contactForm" novalidate><div class="field f-name"><label class="sr" for="name">Your name</label><div class="inp"><input id="name" name="name" autocomplete="name" placeholder="Name" required></div><p class="msg">Please enter your name.</p></div><div class="field f-email"><label class="sr" for="email">Your email</label><div class="inp"><input id="email" name="email" type="email" autocomplete="email" placeholder="Email" required></div><p class="msg">Enter a valid email address.</p></div><div class="field" hidden><input id="subject" name="subject" value="Website enquiry"></div><div class="field f-message"><label class="sr" for="message">Your message</label><div class="inp"><textarea id="message" name="message" rows="7" placeholder="Message" required></textarea></div><p class="msg">Write at least 10 characters.</p></div><button type="submit">Submit</button><p id="formStatus" role="status" aria-live="polite"></p></form></div>
+      <div class="cc reveal"><h3>Send a message</h3><p class="csub">Tell me what you have in mind and I’ll get back to you.</p><form class="ct-form" id="contactForm" novalidate><div class="field f-name"><label class="sr" for="name">Your name</label><div class="inp"><input id="name" name="name" autocomplete="name" placeholder="Name" required></div><p class="msg">Please enter your name.</p></div><div class="field f-email"><label class="sr" for="email">Your email</label><div class="inp"><input id="email" name="email" type="email" autocomplete="email" placeholder="Email" required></div><p class="msg">Enter a valid email address.</p></div><div class="field" hidden><input id="subject" name="subject" value="Website enquiry"></div><div class="field f-message"><label class="sr" for="message">Your message</label><div class="inp"><textarea id="message" name="message" rows="7" placeholder="Message" required></textarea></div><p class="msg">Write at least 10 characters.</p></div><button type="submit">Send message</button><p id="formStatus" role="status" aria-live="polite"></p></form></div>
       <div class="cc reveal" style="--i:1"><h3>Reach me directly</h3><p class="csub">Pick whichever is easiest for you.</p><div class="cms"><a class="cm" href="mailto:nanzoxd@gmail.com" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 5 8-5"/></svg><span><b>Email</b><small id="emailLink">nanzoxd@gmail.com</small></span><i aria-hidden="true">↗</i></a><a class="cm" href="https://discord.com/users/1138391604093276242" target="_blank" rel="noopener" data-social="discord"><svg viewBox="0 0 24 24"><path d="M19.300 5.300A16 16 0 0 0 15.400 4l-.5 1a14.800 14.800 0 0 0-4.400 0l-.5-1a16 16 0 0 0-3.900 1.300C3.600 9 2.900 12.600 3.200 16.100a16 16 0 0 0 4.800 2.400l1-1.600a10 10 0 0 1-1.600-.8l.4-.3a11.500 11.500 0 0 0 9.600 0l.4.3c-.5.300-1 .6-1.600.8l1 1.600a16 16 0 0 0 4.800-2.400c.4-4-.7-7.500-2.700-10.800zM9.500 14c-.9 0-1.600-.8-1.600-1.800s.7-1.800 1.600-1.800 1.600.8 1.600 1.800-.7 1.800-1.600 1.800zm5 0c-.9 0-1.600-.8-1.600-1.800s.7-1.800 1.600-1.800 1.600.8 1.600 1.800-.7 1.800-1.600 1.800z"/></svg><span><b>Discord</b><small>Message me directly</small></span><i aria-hidden="true">↗</i></a><a class="cm" href="https://www.instagram.com/mr.nanzo" target="_blank" rel="noopener" data-social="instagram"><svg viewBox="0 0 24 24"><path d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17.3 6a1.1 1.1 0 1 0 0 2.200 1.1 1.1 0 0 0 0-2.200zM12 3c-2.400 0-2.700 0-3.700.1-1 0-1.600.2-2.200.4a4.400 4.400 0 0 0-1.600 1 4.400 4.400 0 0 0-1 1.600c-.2.600-.4 1.200-.4 2.200C3 9.300 3 9.600 3 12s0 2.700.1 3.700c0 1 .2 1.600.4 2.200.2.600.5 1.100 1 1.600s1 .8 1.600 1c.6.200 1.200.4 2.200.4 1 .1 1.300.1 3.700.1s2.700 0 3.700-.1c1 0 1.600-.2 2.200-.4a4.400 4.400 0 0 0 2.600-2.600c.2-.6.4-1.200.4-2.200.1-1 .1-1.300.1-3.700s0-2.700-.1-3.700c0-1-.2-1.600-.4-2.200a4.400 4.400 0 0 0-1-1.600 4.400 4.400 0 0 0-1.600-1c-.6-.2-1.200-.4-2.200-.4C14.700 3 14.400 3 12 3zm0 1.600c2.400 0 2.700 0 3.600.1.900 0 1.400.2 1.700.3.400.2.700.4 1 .7.300.3.500.6.700 1 .1.300.3.800.3 1.700.1.900.1 1.200.1 3.600s0 2.700-.1 3.600c0 .9-.2 1.400-.3 1.700-.2.400-.4.700-.7 1-.3.300-.6.500-1 .7-.3.100-.8.300-1.700.3-.9.100-1.200.1-3.600.1s-2.700 0-3.600-.1c-.9 0-1.400-.2-1.700-.3-.4-.2-.7-.4-1-.7-.3-.3-.5-.6-.7-1-.1-.3-.3-.8-.3-1.700-.1-.9-.1-1.200-.1-3.600s0-2.700.1-3.600c0-.9.2-1.400.3-1.700.2-.4.4-.7.700-1 .3-.3.600-.5 1-.7.300-.1.800-.3 1.700-.3.900-.1 1.200-.1 3.600-.1z"/></svg><span><b>Instagram</b><small>@mr.nanzo</small></span><i aria-hidden="true">↗</i></a><a class="cm" href="https://youtube.com/@nanzoxd" target="_blank" rel="noopener" data-social="youtube"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.7 2 12 2 12s0 3.3.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8C22 15.3 22 12 22 12s0-3.3-.4-4.8zM10 15V9l5.2 3z"/></svg><span><b>YouTube</b><small>@nanzoxd</small></span><i aria-hidden="true">↗</i></a></div></div>
     </div>
   </div>
@@ -889,7 +892,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   <div class="wrap">
     <div class="foot">
       <div><strong class="lc">mrnanzo</strong><span class="label">Creative Developer</span></div>
-      <nav aria-label="Footer"><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#projects">PROJECTS</a><a href="#plugins">PLUGINS</a><a href="#contact">CONTACT</a></nav>
+      <nav aria-label="Footer"><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#projects">PROJECTS</a><a href="#plugins">PLUGINS</a><a href="#texturepacks">PACKS</a><a href="#contact">CONTACT</a></nav>
       <button class="top" id="toTop" type="button">BACK TO TOP ↑</button>
     </div>
     <p class="label copy lc">© 2026 mrnanzo. All rights reserved.</p>
@@ -963,7 +966,7 @@ form.addEventListener("submit", async e => {
   } else {
     // No backend configured: open the visitor's mail app with the message pre-filled.
     location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.message + "\n\n— " + data.name + " (" + data.email + ")")}`;
-    status.textContent = "Opening your email app…";
+    status.textContent = "Opening your email app. If nothing opens, email " + CONFIG.email;
   }
 });
 
@@ -1194,7 +1197,7 @@ function show(d){
   tick();
 }
 function tick(){
-  $('discord').classList.toggle('lit',!!song||!!(mine&&!mine.paused));
+  $('discord').classList.toggle('lit',!!song||!!(mine&&!mine.paused));$('mpRN').hidden=!song;
   let done=0,len=0;
   // the visitor's own playback wins over the live Discord song
   const m=mine&&mine.id===trackId()&&(!mine.paused||mine.pos>0)?mine:null;
@@ -1447,9 +1450,11 @@ addEventListener('pointerdown',e=>{const b=e.target.closest('.fx-btn');if(!b||ca
 let until=0;
 addEventListener('submit',e=>{const f=e.target;if(!f.matches('.ct-form'))return;
   if(Date.now()<until){e.preventDefault();e.stopImmediatePropagation();return}
+  setTimeout(()=>{if(f.querySelector('.field.err'))return;
   const b=f.querySelector('button'),ms=8000;until=Date.now()+ms;
   b.classList.remove('fx-done');b.classList.add('fx-cool');b.setAttribute('aria-disabled','true');
   setTimeout(()=>{b.classList.remove('fx-cool');b.removeAttribute('aria-disabled');b.classList.add('fx-done')},ms);
+  },0);
 },true);
 })();
 </script>
@@ -1492,6 +1497,69 @@ addEventListener('scroll',spy,{passive:true});addEventListener('hashchange',()=>
 @media (max-width:760px){#projects.projects.pcards{grid-template-columns:minmax(0,420px);justify-content:center}
 #projects .pcard>img{height:auto;aspect-ratio:12/11}
 #detailPage .srv section.srv-b{padding:18px}}
+</style>
+<script id="a11y-fixes">
+(()=>{const $=id=>document.getElementById(id),btn=$('menuBtn'),menu=$('mobileMenu'),form=$('contactForm');
+btn.addEventListener('click',()=>{if(menu.classList.contains('open'))setTimeout(()=>menu.querySelector('a').focus(),450)});
+matchMedia('(min-width:961px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();const m=[...document.querySelectorAll('main')].find(x=>!x.hidden);m.tabIndex=-1;m.focus()});
+const fields=['name','email','message'].map($);
+fields.forEach(el=>{const m=el.closest('.field').querySelector('.msg');m.id=el.id+'Err';el.setAttribute('aria-describedby',m.id)});
+const sync=()=>fields.forEach(el=>el.setAttribute('aria-invalid',el.closest('.field').classList.contains('err')));
+form.addEventListener('submit',sync);form.addEventListener('input',sync);
+})();
+</script>
+<style id="ux-fixes">
+@media (max-width:960px){#projects.projects.pcards{grid-template-columns:minmax(0,420px);justify-content:center;max-width:420px}}
+.mp-ctl button,.mp-side button,.mp-side a{min-width:28px;min-height:28px}
+.social a{width:40px;height:40px;padding:9px}.social{gap:4px}
+.foot nav{gap:8px}.foot nav a,.top{padding:12px 10px}
+.logo{padding:12px;margin:-12px}
+.skip{position:fixed;left:12px;top:12px;z-index:10001;padding:12px 18px;border-radius:99px;background:#fff;color:#000;transform:translateY(-200%)}
+.skip:focus{transform:none}
+</style>
+<style id="plugin-fx">
+#plugins .acc-h{font-size:clamp(4rem,15vw,13rem);line-height:.8}
+#plugins .acc-sub{margin:0 auto 24px}
+#plugins .wrap{display:flex;flex-direction:column}#plugins .acc-sub{order:-1}
+#plugins .acc{position:relative;z-index:2;margin-top:calc(-1 * clamp(.6rem,2.2vw,2rem))}
+.acc a{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.012) 40%),rgba(7,7,9,.72);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:inset 0 1px 1px rgba(255,255,255,.14),0 15px 45px rgba(0,0,0,.6)}
+.acc a::before{inset:-25%;filter:blur(26px);opacity:.85;background:
+ radial-gradient(28% 16% at 30% 28%,var(--c),transparent 70%),
+ radial-gradient(24% 14% at 72% 42%,var(--c),transparent 70%),
+ radial-gradient(32% 18% at 38% 60%,var(--c),transparent 70%),
+ radial-gradient(26% 15% at 68% 76%,var(--c),transparent 70%),
+ radial-gradient(34% 16% at 30% 82%,var(--c),transparent 70%)}
+.acc a.on::before{opacity:1;transform:rotate(-8deg)}
+.acc .tp-ghost{position:absolute;z-index:0;margin:0;color:#fff;text-align:center;white-space:nowrap;filter:blur(11px);opacity:.8;pointer-events:none}
+.acc b,.acc .in{z-index:1}
+.acc a .fx-light{z-index:0}.acc a:hover>.fx-light{opacity:1}
+#acc a:nth-child(1){--c:#d0604a!important}
+#acc a:nth-child(2){--c:#8b6cf0!important}
+#acc a:nth-child(3){--c:#3f8cff!important}
+#acc a:nth-child(4){--c:#d9b23c!important}
+#acc a:nth-child(5){--c:#2fbf93!important}
+#acc a:nth-child(6){--c:#e0529a!important}
+#acc a:nth-child(7){--c:#35bfd6!important}
+</style>
+<script id="plugin-fx-js">
+(()=>{const h=document.querySelector('#plugins .acc-h'),cards=[...document.querySelectorAll('#acc a')];
+const ghosts=cards.map(c=>{const g=document.createElement('div'),l=document.createElement('i');g.className='tp-ghost';l.className='fx-light';g.setAttribute('aria-hidden','true');l.setAttribute('aria-hidden','true');g.textContent=h.textContent;c.prepend(g);c.append(l);
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--fx',e.clientX-r.left+'px');c.style.setProperty('--fy',e.clientY-r.top+'px')});return g});
+let on=false;
+const loop=()=>{if(!on)return;const cs=getComputedStyle(h),hr=h.getBoundingClientRect();
+ghosts.forEach((g,i)=>{const r=cards[i].getBoundingClientRect();Object.assign(g.style,{left:hr.left-r.left-1+'px',top:hr.top-r.top-1+'px',width:hr.width+'px',font:cs.font,letterSpacing:cs.letterSpacing,textTransform:cs.textTransform})});requestAnimationFrame(loop)};
+new IntersectionObserver(e=>{const was=on;on=e[0].isIntersecting;if(on&&!was)loop()}).observe(document.getElementById('plugins'));
+})();
+</script>
+<style id="rn-css">
+#discord .rn{align-self:center;display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:99px;background:rgba(6,6,6,.8);border:1px solid rgba(255,255,255,.18);font:500 .72rem/1 var(--f-body);color:#fff}
+#discord .rn[hidden]{display:none}
+.rn span{display:flex;align-items:flex-end;gap:2px;height:11px}
+.rn i{width:3px;height:100%;border-radius:2px;background:#1ed760;transform-origin:bottom;animation:eq .8s ease-in-out infinite alternate}
+.rn i:nth-child(2){animation-delay:-.5s}.rn i:nth-child(3){animation-delay:-.25s}
+@keyframes eq{from{transform:scaleY(.3)}}
+@media (prefers-reduced-motion:reduce){.rn i{animation:none}}
 </style>
 </body>
 </html>
