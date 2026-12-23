@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1280">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mrnanzo — Creative Developer & UI/UX Designer</title>
 <meta name="description" content="Portfolio of mrnanzo: creative developer, UI/UX designer and Minecraft designer.">
 <style>
@@ -1486,5 +1486,12 @@ addEventListener('click',e=>{
 addEventListener('scroll',spy,{passive:true});addEventListener('hashchange',()=>setTimeout(spy,50));spy();
 })();
 </script>
+<style>/* cursor ring removed */
+.cur{display:none!important}</style>
+<style>/* phones: one project card per row, padded server blocks */
+@media (max-width:760px){#projects.projects.pcards{grid-template-columns:minmax(0,420px);justify-content:center}
+#projects .pcard>img{height:auto;aspect-ratio:12/11}
+#detailPage .srv section.srv-b{padding:18px}}
+</style>
 </body>
 </html>
