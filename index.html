@@ -1030,6 +1030,8 @@ const LASTFM_USER='',LASTFM_KEY='';
 // Optional: a Spotify song link, so visitors can always play something
 const FEATURED_SONG='';
 let last=null;try{last=JSON.parse(localStorage.getItem('lastSong'))}catch(e){}
+// shown to first-time visitors when nothing is playing and nothing is saved yet
+last=last||{artist:'Karan Aujla, Ikky',title:'Jee Ni Lagda',art:'https://i.scdn.co/image/ab67616d0000b273a8baff1d10a0c2e80ab43275',url:'https://open.spotify.com/track/4MTNP7WTjNcjGNxxCExWVO'};
 // colour of the rotating light, taken from the song cover
 let glowArt='';
 function glow(art){
@@ -1191,6 +1193,7 @@ function show(d){
   $('dcUser').textContent=u.username+' • '+state;
   // saved by recorder.js, so first-time visitors see it too
   try{if(d.kv&&d.kv.last_song)last=JSON.parse(d.kv.last_song)}catch(e){}
+  try{const h=JSON.parse(d.kv.song_list);if(Array.isArray(h)&&h.length)songs=h}catch(e){}
   song=d.listening_to_spotify?d.spotify:null;
   $('discord').classList.toggle('playing',!!song);
   if(song){
